@@ -1,4 +1,3 @@
-using CrmApp.Components.Pages;
 
 namespace CrmApp.Tests;
 
@@ -10,10 +9,7 @@ public class CustomerCharacterizationTests
     [Fact]
     public void Add_stores_customer_with_new_email()
     {
-        //Jag börjar med en tom kundlista,
-        //lägger till en kund via Add och
-        //kontrollerar att GetAll hittar kunden i listan.”
-
+       
         // Arrange
         Store.Customers = new List<Customer>();
         var customer = new Customer { Name = "Test", Email = "anna@example.test" };
@@ -41,10 +37,8 @@ public class CustomerCharacterizationTests
     }
 
     //Det saknas tester för Update-metoden.
-    //Syftet med karakteriseringstester: 
-    //Låsa beteendet på de delar du planerar att refaktorera i steg 3. //TODO : Så, lägg tll tester för update
+    //TODO : Så, lägg tll tester för update
     //TODO : vad är old? refactor variablens namn till oldCustomer(?) för tydlighet.
-
     [Fact]
     public void Update_changes_details_of_existing_customer()
     {
@@ -83,7 +77,6 @@ public class CustomerCharacterizationTests
     }
 
     //Email måste innehålla "@"
-
     [Fact]
     public void Update_throws_when_email_has_no_at_sign()
     {
@@ -114,10 +107,7 @@ public class CustomerCharacterizationTests
         //Assert & Act
         Assert.Throws<InvalidOperationException>(() => _svc.Update(updatedCustomer));
     }
-
-
     // För ID som inte finns:
-
     [Fact]
     public void Update_does_nothing_when_customer_id_does_not_exist()
     {
@@ -137,6 +127,42 @@ public class CustomerCharacterizationTests
         Assert.NotNull(customer);
         Assert.Equal("Anna", customer.Name);
         Assert.Null(_svc.GetById(99));
-     }
-
     }
+
+    // Delete:1. Kunden försvinner & 2. Andra kunder blir inte borta
+    [Fact]
+    public void Delete_removes_customer_and_keeps_others()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>
+    {
+        new Customer { Id = 1, Name = "Anna", Email = "anna@example.test" },
+        new Customer { Id = 2, Name = "Bo", Email = "bo@example.test" }
+    };
+       // Act
+        _svc.Delete(1);
+
+        // Assert
+        var remainingCustomer = Assert.Single(_svc.GetAll());
+        Assert.Equal(2, remainingCustomer.Id);
+    }
+
+    //Delete : . Ta bort ID som inte finns – vad händer?
+    [Fact]
+    public void Delete_does_nothing_when_customer_id_does_not_exist()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>
+    {
+        new Customer { Id = 1, Name = "Anna", Email = "anna@example.test" },
+        new Customer { Id = 2, Name = "Bo", Email = "bo@example.test" }
+    };
+        // Act
+        _svc.Delete(99);
+
+        // Assert
+        Assert.Equal(2, _svc.GetAll().Count);
+        Assert.NotNull(_svc.GetById(1));
+        Assert.NotNull(_svc.GetById(2));
+    }
+}
