@@ -1,0 +1,79 @@
+using CrmApp;
+
+namespace CrmApp.Tests;
+
+// Karakteriseringstester: låser hur koden fungerar i dag, före refaktoreringen.
+
+[Collection("Store")]
+public class NotesCharacterizationTests
+{
+    private readonly CrmService _crmService = new();
+
+    public NotesCharacterizationTests()
+    {
+        // Körs före varje test: ger varje test en ny, tom Store.
+        Store.Customers = new List<Customer>();
+        Store.Notes = new List<Note>();
+    }
+
+    [Fact]
+    public void AddNote_adds_one_note_to_the_list()
+    {
+        //arrange
+        var newNote = new Note{ Text = "Ring kunden" };
+
+        //act
+        _crmService.AddNote(newNote);
+
+        //assert
+        Assert.Single(_crmService.GetNotes());
+    }
+
+    [Fact]
+    public void DeleteNote_deletes_one_note_to_the_list()
+    {
+        //arrange
+        var note = new Note { Text = "Ring kunden" };
+        _crmService.AddNote(note);
+
+        //act
+        _crmService.DeleteNote(1);
+
+        //assert
+        Assert.Empty(_crmService.GetNotes());
+    }
+
+    [Fact]
+    public void GetTotalValue_returns_sum_of_all_deal_values()
+    {
+        //arrange
+        var firstCustomer = new Customer { Email = "anna@example.test", DealValue = 1000.50 };
+        var secondCustomer = new Customer { Email = "cecilia@example.test", DealValue = 5000.12 };
+        _crmService.Add(firstCustomer);
+        _crmService.Add(secondCustomer);
+
+        //act
+        var totalValue = _crmService.GetTotalValue();
+
+        //assert
+        Assert.Equal(6000.62, totalValue);
+    }
+
+    [Fact]
+        public void Stats_shows_count_and_average_for_each_status()
+        {
+        //arrange
+        var firstCustomer = new Customer { Email = "anna@example.test", Status = "Active", DealValue = 1250.1 };
+        var secondCustomer = new Customer { Email = "cecilia@example.test", Status = "Lead", DealValue = 5000 };
+        var thirdCustomer = new Customer { Email ="david@example.test", Status = "Lost", DealValue = 300.50 };
+        _crmService.Add(firstCustomer);
+        _crmService.Add(secondCustomer);
+        _crmService.Add(thirdCustomer);
+
+        //act
+        var result = _crmService.Stats();
+
+        //assert
+        Assert.Equal("Active: 1 st, snitt 1250,1\nLead: 1 st, snitt 5000\nLost: 1 st, snitt 300,5\n", result);
+    }
+}
