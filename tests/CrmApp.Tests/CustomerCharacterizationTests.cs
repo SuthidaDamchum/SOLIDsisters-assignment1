@@ -1,4 +1,6 @@
 
+using System.Net.NetworkInformation;
+
 namespace CrmApp.Tests;
 
 [Collection("Store")]
@@ -164,5 +166,24 @@ public class CustomerCharacterizationTests
         Assert.Equal(2, _svc.GetAll().Count);
         Assert.NotNull(_svc.GetById(1));
         Assert.NotNull(_svc.GetById(2));
+    }
+
+    // archive: Standard-kund: Status blir "Arkiverad"
+    [Fact]
+    public void Archive_sets_standard_customer_status_to_arkiverad()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>
+    {
+        new Customer { Id = 1, Type = "Standard", Status = "Active" }
+    };
+
+        // Act
+        _svc.Archive(1);
+
+        // Assert
+        var customer = _svc.GetById(1);
+        Assert.NotNull(customer);
+        Assert.Equal("Arkiverad", customer.Status);
     }
 }
