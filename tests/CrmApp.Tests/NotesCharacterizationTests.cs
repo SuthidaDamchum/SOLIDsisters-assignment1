@@ -60,7 +60,7 @@ public class NotesCharacterizationTests
     }
 
     [Fact]
-        public void Stats_shows_count_and_average_for_each_status()
+    public void Stats_shows_count_and_average_for_each_status()
         {
         //arrange
         var firstCustomer = new Customer { Email = "anna@example.test", Status = "Active", DealValue = 1250.1 };
@@ -75,5 +75,29 @@ public class NotesCharacterizationTests
 
         //assert
         Assert.Equal("Active: 1 st, snitt 1250,1\nLead: 1 st, snitt 5000\nLost: 1 st, snitt 300,5\n", result);
+    }
+
+    [Fact]
+    public void ExportCsv_with_no_customers_returns_only_header()
+    {
+        //act
+        var result = _crmService.ExportCsv();
+
+        //assert
+        Assert.Equal("id;namn;epost\n", result);
+    }
+
+    [Fact]
+    public void ExportCsv_with_one_customer_returns_header_and_one_row()
+    {
+        //arrange
+        var customer = new Customer { Name = "Anna", Email = "anna@example.test" };
+        _crmService.Add(customer);
+
+        //act
+        var result = _crmService.ExportCsv();
+
+        //assert
+        Assert.Equal("id;namn;epost\n1;Anna;anna@example.test\n", result);
     }
 }
