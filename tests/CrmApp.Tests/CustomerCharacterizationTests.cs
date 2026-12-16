@@ -195,7 +195,7 @@ public class CustomerCharacterizationTests
         var anna = new Customer { Id = 1, Name = "Anna" };
         var bo = new Customer { Id = 2, Name = "Bo" };
         Store.Customers = new List<Customer> { anna, bo };
-        Store.Notes = new List<Note>();
+      
 
         // Act
         var result = _svc.GetById(2);
@@ -211,7 +211,7 @@ public class CustomerCharacterizationTests
         var anna = new Customer { Id = 1, Name = "Anna" };
         var bo = new Customer { Id = 2, Name = "Bo" };
         Store.Customers = new List<Customer> { anna, bo };
-        Store.Notes = new List<Note>();
+       
 
         // Act
         var result = _svc.GetById(99);
@@ -220,4 +220,38 @@ public class CustomerCharacterizationTests
         Assert.Null(result);
     }
 
+    //Search   // TODO: Method search skriv ToLower efter Name vid refactoring
+    [Fact]
+    public void Search_returns_no_match_when_customer_name_has_different_casing()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>
+    {
+        new Customer { Name = "Anna", Company = "Exempel AB" }
+    };
+        
+        // Act
+        var result = _svc.Search("ANNA");
+
+        // Assert
+        Assert.Empty(result);
+    }
+    //
+    [Fact]
+    public void Search_returns_empty_list_when_no_customer_matches()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>
+    {
+        new Customer { Name = "Anna", Company = "Exempel AB" },
+        new Customer { Name = "Bo", Company = "Testbolaget" }
+    };
+    
+
+        // Act
+        var result = _svc.Search("Cecilia");
+
+        // Assert
+        Assert.Empty(result);
+    }
 }
