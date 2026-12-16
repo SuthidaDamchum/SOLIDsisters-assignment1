@@ -186,4 +186,38 @@ public class CustomerCharacterizationTests
         Assert.NotNull(customer);
         Assert.Equal("Arkiverad", customer.Status);
     }
+
+    // GetById
+    [Fact]
+    public void GetById_returns_customer_with_matching_id()
+    {
+        // Arrange
+        var anna = new Customer { Id = 1, Name = "Anna" };
+        var bo = new Customer { Id = 2, Name = "Bo" };
+        Store.Customers = new List<Customer> { anna, bo };
+        Store.Notes = new List<Note>();
+
+        // Act
+        var result = _svc.GetById(2);
+
+        // Assert
+        Assert.Same(bo, result);
+    }
+
+    [Fact]
+    public void GetById_returns_null_when_id_does_not_exist()
+    {
+        // Arrange
+        var anna = new Customer { Id = 1, Name = "Anna" };
+        var bo = new Customer { Id = 2, Name = "Bo" };
+        Store.Customers = new List<Customer> { anna, bo };
+        Store.Notes = new List<Note>();
+
+        // Act
+        var result = _svc.GetById(99);
+
+        // Assert
+        Assert.Null(result);
+    }
+
 }
