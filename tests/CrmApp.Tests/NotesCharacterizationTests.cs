@@ -37,7 +37,7 @@ public class NotesCharacterizationTests
         _crmService.AddNote(note);
 
         //act
-        _crmService.DeleteNote(1);
+        _crmService.DeleteNote(note.Id);
 
         //assert
         Assert.Empty(_crmService.GetNotes());
@@ -57,6 +57,16 @@ public class NotesCharacterizationTests
 
         //assert
         Assert.Equal(6000.62, totalValue);
+    }
+
+    [Fact]
+    public void GetTotalValue_with_no_customers_returns_zero()
+    {
+        //act
+        var totalValue = _crmService.GetTotalValue();
+
+        //assert
+        Assert.Equal(0, totalValue);
     }
 
     [Fact]
