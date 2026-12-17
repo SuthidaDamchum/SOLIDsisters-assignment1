@@ -1,13 +1,11 @@
 
-using System.Net.NetworkInformation;
-
 namespace CrmApp.Tests;
 
 [Collection("Store")]
 public class CustomerCharacterizationTests
 {
-    private readonly CrmService _svc = new();
-
+    private readonly CrmService _crmService = new();
+   
     [Fact]
     public void Add_stores_customer_with_new_email()
     {
@@ -17,10 +15,10 @@ public class CustomerCharacterizationTests
         var customer = new Customer { Name = "Test", Email = "anna@example.test" };
 
         // Act
-        _svc.Add(customer);
+        _crmService.Add(customer);
 
         // Assert
-        Assert.Contains(customer, _svc.GetAll());
+        Assert.Contains(customer, _crmService.GetAll());
     }
 
     [Fact]
@@ -35,7 +33,7 @@ public class CustomerCharacterizationTests
         var newCustomer = new Customer { Name = "Lisa", Email = "anna@example.test" };
 
         // Act & Assert ( För exceptions är Assert.Throws() är tillsammans) 
-        Assert.Throws<InvalidOperationException>(() => _svc.Add(newCustomer));
+        Assert.Throws<InvalidOperationException>(() => _crmService.Add(newCustomer));
     }
 
     //Det saknas tester för Update-metoden.
@@ -67,10 +65,10 @@ public class CustomerCharacterizationTests
             };
 
         // Act
-        _svc.Update(newDetails);
+        _crmService.Update(newDetails);
 
         //Assert
-        var updatedCustomer = _svc.GetById(newDetails.Id);
+        var updatedCustomer = _crmService.GetById(newDetails.Id);
         Assert.NotNull(updatedCustomer);
         Assert.Equal("Lisa", updatedCustomer.Name);
         Assert.Equal("lisa@example.test", updatedCustomer.Email);
@@ -91,7 +89,7 @@ public class CustomerCharacterizationTests
 
 
         //Assert & Act
-        Assert.Throws<InvalidOperationException>(() => _svc.Update(updatedCustomer));
+        Assert.Throws<InvalidOperationException>(() => _crmService.Update(updatedCustomer));
     }
 
     //Namn får inte vara tomt
@@ -107,7 +105,7 @@ public class CustomerCharacterizationTests
         var updatedCustomer = new Customer { Id = 1, Name = "", Email = "anna@example.test" };
 
         //Assert & Act
-        Assert.Throws<InvalidOperationException>(() => _svc.Update(updatedCustomer));
+        Assert.Throws<InvalidOperationException>(() => _crmService.Update(updatedCustomer));
     }
     // För ID som inte finns:
     [Fact]
@@ -122,13 +120,13 @@ public class CustomerCharacterizationTests
         var updateRequest = new Customer { Id = 99, Name = "Lisa", Email = "lisa@example.test" };
 
         // Act
-        _svc.Update(updateRequest);
+        _crmService.Update(updateRequest);
 
         // Assert
-        var customer = _svc.GetById(1);
+        var customer = _crmService.GetById(1);
         Assert.NotNull(customer);
         Assert.Equal("Anna", customer.Name);
-        Assert.Null(_svc.GetById(99));
+        Assert.Null(_crmService.GetById(99));
     }
 
     // Delete:1. Kunden försvinner & 2. Andra kunder blir inte borta
@@ -142,10 +140,10 @@ public class CustomerCharacterizationTests
         new Customer { Id = 2, Name = "Bo", Email = "bo@example.test" }
     };
        // Act
-        _svc.Delete(1);
+        _crmService.Delete(1);
 
         // Assert
-        var remainingCustomer = Assert.Single(_svc.GetAll());
+        var remainingCustomer = Assert.Single(_crmService.GetAll());
         Assert.Equal(2, remainingCustomer.Id);
     }
 
@@ -160,12 +158,12 @@ public class CustomerCharacterizationTests
         new Customer { Id = 2, Name = "Bo", Email = "bo@example.test" }
     };
         // Act
-        _svc.Delete(99);
+        _crmService.Delete(99);
 
         // Assert
-        Assert.Equal(2, _svc.GetAll().Count);
-        Assert.NotNull(_svc.GetById(1));
-        Assert.NotNull(_svc.GetById(2));
+        Assert.Equal(2, _crmService.GetAll().Count);
+        Assert.NotNull(_crmService.GetById(1));
+        Assert.NotNull(_crmService.GetById(2));
     }
 
     // archive: Standard-kund: Status blir "Arkiverad"
@@ -179,10 +177,10 @@ public class CustomerCharacterizationTests
     };
 
         // Act
-        _svc.Archive(1);
+        _crmService.Archive(1);
 
         // Assert
-        var customer = _svc.GetById(1);
+        var customer = _crmService.GetById(1);
         Assert.NotNull(customer);
         Assert.Equal("Arkiverad", customer.Status);
     }
@@ -198,7 +196,7 @@ public class CustomerCharacterizationTests
       
 
         // Act
-        var result = _svc.GetById(2);
+        var result = _crmService.GetById(2);
 
         // Assert
         Assert.Same(bo, result);
@@ -214,7 +212,7 @@ public class CustomerCharacterizationTests
        
 
         // Act
-        var result = _svc.GetById(99);
+        var result = _crmService.GetById(99);
 
         // Assert
         Assert.Null(result);
@@ -231,7 +229,7 @@ public class CustomerCharacterizationTests
     };
         
         // Act
-        var result = _svc.Search("ANNA");
+        var result = _crmService.Search("ANNA");
 
         // Assert
         Assert.Empty(result);
@@ -249,7 +247,7 @@ public class CustomerCharacterizationTests
     
 
         // Act
-        var result = _svc.Search("Cecilia");
+        var result = _crmService.Search("Cecilia");
 
         // Assert
         Assert.Empty(result);
