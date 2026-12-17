@@ -1,5 +1,3 @@
-using Xunit;
-
 namespace CrmApp.Tests
 {
     public class PricingCharacterizationTests
