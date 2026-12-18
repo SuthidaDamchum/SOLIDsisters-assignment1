@@ -14,6 +14,11 @@ public class Customer
     
 }
 
+public class StartupCustomer : Customer
+{
+    public override bool CanBeArchived => false; // ny property
+}
+
 public class PremiumCustomer : Customer
 {
     public override bool CanBeArchived => false; // ny property
