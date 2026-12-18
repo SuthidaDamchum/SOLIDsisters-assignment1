@@ -8,8 +8,15 @@ public class PricingTests
     public void Standard_customer_pays_price_plus_vat()
     {
         var customer = new Customer { Type = "Standard" };
+        var rules = new Dictionary<string, IDiscountRule>
+        {
+            ["Premium"] = new PremiumDiscountRule(),
+            ["VIP"] = new VipDiscountRule()
+        };
 
-        var result = Pricing.Calc(customer, 100);
+        var calculator = new PriceCalculator(rules);
+
+        var result = calculator.CalculatePrice(customer, 100);
 
         Assert.Equal(125, result);
     }
@@ -18,8 +25,15 @@ public class PricingTests
     public void Premium_customer_gets_ten_percent_off_before_vat()
     {
         var customer = new Customer { Type = "Premium" };
+        var rules = new Dictionary<string, IDiscountRule>
+        {
+            ["Premium"] = new PremiumDiscountRule(),
+            ["VIP"] = new VipDiscountRule()
+        };
 
-        var result = Pricing.Calc(customer, 100);
+        var calculator = new PriceCalculator(rules);
+
+        var result = calculator.CalculatePrice(customer, 100);
 
         Assert.Equal(112.5, result);
     }
@@ -28,8 +42,15 @@ public class PricingTests
     public void Vip_customer_pays_105_for_a_price_of_100()
     {
         var customer = new Customer { Type = "VIP" };
+        var rules = new Dictionary<string, IDiscountRule>
+        {
+            ["Premium"] = new PremiumDiscountRule(),
+            ["VIP"] = new VipDiscountRule()
+        };
 
-        var result = Pricing.Calc(customer, 100);
+        var calculator = new PriceCalculator(rules);
+
+        var result = calculator.CalculatePrice(customer, 100);
 
         Assert.Equal(105, result);
     }
