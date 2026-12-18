@@ -11,6 +11,8 @@ namespace CrmApp.Tests
         [InlineData("", 100, 125)] // Empty type test
         [InlineData(null, 100, 125)] // Null type test
         [InlineData("Standard", 0, 0)] // Zero price test
+        [InlineData("Standard", -100, -125)] // Negative price test
+        [InlineData("Premium", 200.5, 225.5625)] // Decimal price test
         public void Calc_Characterizing_Test(string customerType, double price, double expected)
         {
             // Arrange
