@@ -16,5 +16,21 @@ namespace CrmApp.Tests
             // Assert
             Assert.Equal(expected, result);
         }
+
+        
+        [Fact]
+        public void VipRule_gives_sixteen_percent_discount() // 16 % bevarar dagens VIP-pris (84 * 1,25 = 105). Troligen en bugg, rättas i steg 5.
+        {
+            //Arrange
+            var vipDiscount = new VipDiscountRule();
+            var price = 100.0;
+            var expected = 84.0;
+
+            // Act
+            var result = vipDiscount.Apply(price);
+
+            // Assert
+            Assert.Equal(expected, result);
+        }
     }
 }
