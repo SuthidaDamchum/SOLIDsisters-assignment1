@@ -1,0 +1,8 @@
+﻿namespace CrmApp.Components;
+
+public interface INoteService
+{
+    List<Note> GetNotes();
+    void AddNote(Note n);
+    void DeleteNote(int id);
+}
