@@ -1,5 +1,4 @@
-﻿using CrmApp.Components;
-namespace CrmApp;
+﻿namespace CrmApp;
 
 public  class NoteService : INoteService
 {

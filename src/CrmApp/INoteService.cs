@@ -1,5 +1,4 @@
-﻿namespace CrmApp.Components;
-
+﻿namespace CrmApp;
 public interface INoteService
 {
     List<Note> GetNotes();
