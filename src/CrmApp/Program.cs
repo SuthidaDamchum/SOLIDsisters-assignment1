@@ -8,6 +8,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddScoped<ICrmService, CrmService>();
+builder.Services.AddScoped<INoteService, NoteService>();
 
 var app = builder.Build();
 

@@ -1,5 +1,6 @@
 @page "/notes"
 @inject ICrmService crmService
+@inject INoteService noteService
 @rendermode InteractiveServer
 
 <PageTitle>Anteckningar</PageTitle>
@@ -11,7 +12,7 @@
     @foreach (var n in notes)
     {
         <tr>
-            <td>@(Store.Customers.FirstOrDefault(c => c.Id == n.CustomerId).Name)</td>
+            <td>@(crmService.GetById(n.CustomerId).Name)</td>
             <td>@n.Text</td>
             <td>@n.Due.ToString("yyyy-MM-dd")</td>
             <td>@(n.Due < DateTime.Now && !n.Done ? "FÖRSENAD" : "ok")</td>
@@ -41,19 +42,19 @@
 
     protected override void OnInitialized()
     {
-        notes = crmService.GetNotes();
+        notes = noteService.GetNotes();
     }
 
     private void Add()
     {
-        crmService.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
+        noteService.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
         text = "";
-        notes = crmService.GetNotes();
+        notes = noteService.GetNotes();
     }
 
     private void Remove(int id)
     {
-        crmService.DeleteNote(id);
-        notes = crmService.GetNotes();
+        noteService.DeleteNote(id);
+        notes = noteService.GetNotes();
     }
 }
