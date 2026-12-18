@@ -55,5 +55,6 @@
     private void Remove(int id)
     {
         noteService.DeleteNote(id);
+        notes = noteService.GetNotes();
     }
 }
