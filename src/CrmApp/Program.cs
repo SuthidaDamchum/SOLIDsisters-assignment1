@@ -9,6 +9,11 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddScoped<ICrmService, CrmService>();
 builder.Services.AddScoped<INoteService, NoteService>();
+builder.Services.AddScoped(_ => new PriceCalculator(new Dictionary<string, IDiscountRule>
+{
+    ["Premium"] = new PremiumDiscountRule(),
+    ["VIP"] = new VipDiscountRule()
+}));
 
 var app = builder.Build();
 

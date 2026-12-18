@@ -17,8 +17,17 @@ namespace CrmApp.Tests
         {
             // Arrange
             var customer = new Customer { Type = customerType };
+
+            var rules = new Dictionary<string, IDiscountRule>
+            {
+                ["Premium"] = new PremiumDiscountRule(),
+                ["VIP"] = new VipDiscountRule()
+            };
+
+            var priceCalculator = new PriceCalculator(rules);
+
             // Act
-            var result = Pricing.Calc(customer, price);
+            var result = priceCalculator.CalculatePrice(customer, price);
             // Assert
             Assert.Equal(expected, result);
         }

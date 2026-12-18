@@ -1,5 +1,6 @@
 @page "/"
 @inject ICrmService crmService
+@inject PriceCalculator priceCalculator
 @page "/customers"
 @rendermode InteractiveServer
 
@@ -31,7 +32,7 @@
             <td>@c.Type</td>
             <td>@c.Status</td>
             <td>@c.DealValue</td>
-            <td>@Pricing.Calc(c, c.DealValue)</td>
+            <td>@priceCalculator.CalculatePrice(c, c.DealValue)</td>
             <td>
                 <button @onclick="() => Archive(c.Id)">Arkivera</button>
                 <button @onclick="() => Remove(c.Id)">Radera</button>
