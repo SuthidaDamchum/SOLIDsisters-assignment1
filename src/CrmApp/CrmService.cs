@@ -51,9 +51,14 @@ public class CrmService : ICrmService
         Store.Customers.RemoveAll(c => c.Id == id);
     }
 
-    public void Archive(int id)
+    public void Archive(int id) // refactored to use CanBeArchived property
     {
-        GetById(id)?.Archive();
+        var customer = GetById(id);
+        if (customer == null)
+            return;
+        if (!customer.CanBeArchived)
+            throw new NotSupportedException("Kunden kan inte arkiveras");
+        customer.Status = "Arkiverad";
     }
 
     public List<Customer> Search(string q)

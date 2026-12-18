@@ -185,6 +185,9 @@ public class CustomerCharacterizationTests
         Assert.Equal("Arkiverad", customer.Status);
     }
 
+
+    
+
     // GetById
     [Fact]
     public void GetById_returns_customer_with_matching_id()
