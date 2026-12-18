@@ -46,7 +46,7 @@ namespace CrmApp.Tests
         [Theory]
         [InlineData("test@example.com", true)]
         [InlineData("invalid-email", false)]
-        [InlineData("@", true)]
+        [InlineData("@", false)]
         [InlineData("user@domain", true)]
         [InlineData("  ", false)]
         public void IsValidEmail_Returns_True_When_Email_Contains_At_Sign(string email, bool expected)
