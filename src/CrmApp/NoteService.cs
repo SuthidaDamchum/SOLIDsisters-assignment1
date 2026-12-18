@@ -9,4 +9,8 @@ public class NoteService
         n.Id = Store.Notes.Count + 1;
         Store.Notes.Add(n);
     }
+    public void DeleteNote(int id)
+    {
+        Store.Notes.RemoveAll(n => n.Id == id);
+    }
 }
