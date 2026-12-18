@@ -1,10 +1,12 @@
+using System.Net.Mail;
+
 namespace CrmApp;
 
 public static class Helpers
 {
     public static bool IsValidEmail(string email)
     {
-        return email.Contains("@");
+        return MailAddress.TryCreate(email, out _);
     }
 
     public static string Money(double v)
