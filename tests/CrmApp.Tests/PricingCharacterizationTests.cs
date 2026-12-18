@@ -49,7 +49,7 @@ namespace CrmApp.Tests
         [InlineData("@", false)]
         [InlineData("user@domain", true)]
         [InlineData("  ", false)]
-        public void IsValidEmail_Returns_True_When_Email_Contains_At_Sign(string email, bool expected)
+        public void IsValidEmail_Characterizing_Test(string email, bool expected)
         {
             var result = Helpers.IsValidEmail(email);
 
