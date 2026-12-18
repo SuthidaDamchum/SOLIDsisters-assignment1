@@ -11,7 +11,7 @@ namespace CrmApp
 
         public double CalculatePrice(Customer customer, double price)
         {
-            if (_discountRules.TryGetValue(customer.Type, out var rule))
+            if (customer.Type != null && _discountRules.TryGetValue(customer.Type, out var rule))
             {
                 price = rule.Apply(price);
             }
