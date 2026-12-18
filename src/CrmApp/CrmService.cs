@@ -25,7 +25,9 @@ public class CrmService : ICrmService
     {
         if (Store.Customers.Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
-        c.Id = Store.Customers.Count + 1;
+        c.Id = Store.Customers.Any()
+            ? Store.Customers.Max(x => x.Id) + 1
+            : 1;
         Store.Customers.Add(c);
     }
 
