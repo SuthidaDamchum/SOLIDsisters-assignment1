@@ -22,4 +22,19 @@ namespace CrmApp.Tests;
             // Assert
             Assert.Single(noteService.GetNotes());
         }
+
+        [Fact]
+        public void DeleteNote_removes_the_note_from_the_list()
+        {
+            // Arrange
+            var noteService = new NoteService();
+            var note = new Note { Text = "Ring kunden" };
+            noteService.AddNote(note);
+
+            // Act
+            noteService.DeleteNote(note.Id);
+
+            // Assert
+            Assert.Empty(noteService.GetNotes());
+        }
     }
