@@ -9,9 +9,6 @@ public interface ICrmService
     void Delete(int id);
     void Archive(int id);
     List<Customer> Search(string q);
-    List<Note> GetNotes();
-    void AddNote(Note n);
-    void DeleteNote(int id);
     double GetTotalValue();
     void SendWelcomeMail(Customer c);
     string Stats();
@@ -51,9 +48,14 @@ public class CrmService : ICrmService
         Store.Customers.RemoveAll(c => c.Id == id);
     }
 
-    public void Archive(int id)
+    public void Archive(int id) // refactored to use CanBeArchived property
     {
-        GetById(id)?.Archive();
+        var customer = GetById(id);
+        if (customer == null)
+            return;
+        if (!customer.CanBeArchived)
+            throw new NotSupportedException("Kunden kan inte arkiveras");
+        customer.Status = "Arkiverad";
     }
 
     public List<Customer> Search(string q)
@@ -61,19 +63,6 @@ public class CrmService : ICrmService
         return Store.Customers
             .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
             .ToList();
-    }
-
-    public List<Note> GetNotes() => Store.Notes;
-
-    public void AddNote(Note n)
-    {
-        n.Id = Store.Notes.Count + 1;
-        Store.Notes.Add(n);
-    }
-
-    public void DeleteNote(int id)
-    {
-        Store.Notes.RemoveAll(n => n.Id == id);
     }
 
     public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);

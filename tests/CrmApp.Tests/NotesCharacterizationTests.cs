@@ -8,6 +8,7 @@ namespace CrmApp.Tests;
 public class NotesCharacterizationTests
 {
     private readonly CrmService _crmService = new();
+    private readonly NoteService _noteService = new();
 
     public NotesCharacterizationTests()
     {
@@ -23,10 +24,10 @@ public class NotesCharacterizationTests
         var newNote = new Note{ Text = "Ring kunden" };
 
         //act
-        _crmService.AddNote(newNote);
+        _noteService.AddNote(newNote);
 
         //assert
-        Assert.Single(_crmService.GetNotes());
+        Assert.Single(_noteService.GetNotes());
     }
 
     [Fact]
@@ -34,13 +35,13 @@ public class NotesCharacterizationTests
     {
         //arrange
         var note = new Note { Text = "Ring kunden" };
-        _crmService.AddNote(note);
+        _noteService.AddNote(note);
 
         //act
-        _crmService.DeleteNote(note.Id);
+        _noteService.DeleteNote(note.Id);
 
         //assert
-        Assert.Empty(_crmService.GetNotes());
+        Assert.Empty(_noteService.GetNotes());
     }
 
     [Fact]
