@@ -186,9 +186,6 @@ public class CustomerCharacterizationTests
     }
 
 
-    
-
-    // GetById
     [Fact]
     public void GetById_returns_customer_with_matching_id()
     {
@@ -197,7 +194,6 @@ public class CustomerCharacterizationTests
         var bo = new Customer { Id = 2, Name = "Bo" };
         Store.Customers = new List<Customer> { anna, bo };
       
-
         // Act
         var result = _crmService.GetById(2);
 
@@ -212,7 +208,6 @@ public class CustomerCharacterizationTests
         var anna = new Customer { Id = 1, Name = "Anna" };
         var bo = new Customer { Id = 2, Name = "Bo" };
         Store.Customers = new List<Customer> { anna, bo };
-       
 
         // Act
         var result = _crmService.GetById(99);
@@ -221,23 +216,25 @@ public class CustomerCharacterizationTests
         Assert.Null(result);
     }
 
-    //Search   // TODO: Method search skriv ToLower efter Name vid refactoring
+ 
     [Fact]
-    public void Search_returns_no_match_when_customer_name_has_different_casing()
+    public void Search_returns_match_when_customer_name_has_different_casing()
     {
         // Arrange
         Store.Customers = new List<Customer>
     {
-        new Customer { Name = "Anna", Company = "Exempel AB" }
+        new Customer { Name = "Anna", Id = 1, Company = "Exempel AB" },
+        new Customer { Name = "Bo", Id = 2, Company = "Testbolaget" }
     };
         
         // Act
         var result = _crmService.Search("ANNA");
 
         // Assert
-        Assert.Empty(result);
+        Assert.Single(result);
+        Assert.Equal(1, result[0].Id);
     }
-    //
+    
     [Fact]
     public void Search_returns_empty_list_when_no_customer_matches()
     {
