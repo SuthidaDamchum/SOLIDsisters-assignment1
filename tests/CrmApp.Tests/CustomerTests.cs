@@ -1,6 +1,7 @@
 
 namespace CrmApp.Tests;
 
+[Collection("Store")]
 public class CustomerTests
 {
     //lägt på steg 3-TDD red-green-refactor
