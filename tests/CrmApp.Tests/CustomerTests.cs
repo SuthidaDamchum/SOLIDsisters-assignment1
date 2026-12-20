@@ -1,6 +1,7 @@
 
 namespace CrmApp.Tests;
 
+[Collection("Store")]
 public class CustomerTests
 {
     //lägt på steg 3-TDD red-green-refactor
@@ -30,4 +31,33 @@ public class CustomerTests
         // Assert
         Assert.False(result);
     }
+
+
+    [Fact]
+    public void CanBeArchived_returns_false_for_startup_customer()
+    {
+        // Arrange
+        var customer = new StartupCustomer();
+
+        // Act
+        var result = customer.CanBeArchived;
+
+        // Assert
+        Assert.False(result);
+    }
+
+    [Fact]
+    public void Archive_throws_when_trying_to_archive_startup_customer()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>
+    {
+        new StartupCustomer { Id = 1, Name = "TechStartup AB", Email = "info@tech.test" }
+    };
+        var service = new CrmService();
+
+        // Act & Assert
+        Assert.Throws<NotSupportedException>(() => service.Archive(1));
+    }
+
 }
