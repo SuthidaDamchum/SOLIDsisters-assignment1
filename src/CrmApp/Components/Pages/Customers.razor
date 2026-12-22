@@ -34,7 +34,8 @@
             <td>@c.DealValue</td>
             <td>@priceCalculator.CalculatePrice(c, c.DealValue)</td>
             <td>
-                <button @onclick="() => Archive(c.Id)">Arkivera</button>
+                <button @onclick="() => Archive(c.Id)"
+                disabled="@(!c.CanBeArchived)">Arkivera</button>
                 <button @onclick="() => Remove(c.Id)">Radera</button>
             </td>
         </tr>
@@ -131,6 +132,7 @@
     }
 
     private void Archive(int id)
+
     {
         crmService.Archive(id);
         Load();
