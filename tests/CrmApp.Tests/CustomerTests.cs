@@ -68,18 +68,25 @@ public class CustomerTests
         Store.Notes = new List<Note>();
 
         var service = new CrmService();
-        var customer = new Customer { Name = "Bertil" };
+        var customer = new Customer { Name = "Bertil", Email = "bertil@best.test"};
+        var otherCustomer = new Customer { Name = "Cecilia", Email = "cecilia@test.best" };
+
         service.Add(customer);
+        service.Add(otherCustomer);
 
         var noteService = new NoteService();
         var note = new Note { Text = "Ring kunden", CustomerId = customer.Id };
+        var otherNote = new Note { Text = "Endast e-post", CustomerId = otherCustomer.Id };
+
         noteService.AddNote(note);
+        noteService.AddNote(otherNote);
 
         // Act
         service.Delete(customer.Id);
 
         // Assert
-        Assert.Empty(noteService.GetNotes());
+        Assert.DoesNotContain(note, noteService.GetNotes());
+        Assert.Contains(otherNote, noteService.GetNotes());
     }
 
 }
