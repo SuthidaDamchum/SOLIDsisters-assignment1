@@ -60,4 +60,33 @@ public class CustomerTests
         Assert.Throws<NotSupportedException>(() => service.Archive(1));
     }
 
+    [Fact]
+    public void Delete_customer_also_removes_customer_notes()
+    {
+        // Arrange
+        Store.Customers = new List<Customer>();
+        Store.Notes = new List<Note>();
+
+        var service = new CrmService();
+        var customer = new Customer { Name = "Bertil", Email = "bertil@best.test"};
+        var otherCustomer = new Customer { Name = "Cecilia", Email = "cecilia@test.best" };
+
+        service.Add(customer);
+        service.Add(otherCustomer);
+
+        var noteService = new NoteService();
+        var note = new Note { Text = "Ring kunden", CustomerId = customer.Id };
+        var otherNote = new Note { Text = "Endast e-post", CustomerId = otherCustomer.Id };
+
+        noteService.AddNote(note);
+        noteService.AddNote(otherNote);
+
+        // Act
+        service.Delete(customer.Id);
+
+        // Assert
+        Assert.DoesNotContain(note, noteService.GetNotes());
+        Assert.Contains(otherNote, noteService.GetNotes());
+    }
+
 }
