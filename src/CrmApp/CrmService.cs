@@ -47,7 +47,7 @@ public class CrmService : ICrmService
 
     public void Delete(int id)
     {                
-        Store.Notes.RemoveAll(c => c.CustomerId == id);
+        Store.Notes.RemoveAll(n => n.CustomerId == id);
         Store.Customers.RemoveAll(c => c.Id == id);
     }
 
